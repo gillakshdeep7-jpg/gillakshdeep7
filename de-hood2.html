@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DE-HOOD | Heavyweight Streetwear & Urban Apparel</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dehood: {
+                            black: '#121212',       // Primary Light Black
+                            charcoal: '#1A1A1A',    // Card / Surface Light Black
+                            elevated: '#242424',    // Elevated Hover Surface
+                            border: '#323232',      // Subtle Dark Gray Border
+                            gray: '#A3A3A3',        // Muted Light Gray Text
+                            lightgray: '#E5E5E5',   // Primary Light Gray Text
+                            surfacegray: '#2C2C2C', // Light Gray / Slate Accent Surface
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar in light black & light gray */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3A3A3A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555555;
+        }
+
+        /* Subtle grain overlay for streetwear aesthetic */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(229, 229, 229, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-dehood-black text-dehood-lightgray font-sans antialiased selection:bg-dehood-lightgray selection:text-dehood-black overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-dehood-charcoal border-b border-dehood-border text-dehood-gray text-xs py-2 px-4 text-center tracking-wider uppercase">
+        <span class="text-dehood-lightgray font-semibold">DE-HOOD DROP 01</span> • Free Express Delivery Across India • Direct Order Support: 
+        <a href="tel:+919779564142" class="text-white underline hover:text-dehood-gray transition">+91 9779564142</a>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-dehood-black/90 backdrop-blur-md border-b border-dehood-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-dehood-lightgray text-dehood-black flex items-center justify-center font-display font-bold text-xl tracking-tighter group-hover:scale-105 transition-transform">
+                        DH
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-widest text-white block leading-none">DE-HOOD</span>
+                        <span class="text-[10px] tracking-[0.25em] text-dehood-gray uppercase block mt-0.5">Streetwear Co.</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-dehood-gray">
+                    <a href="#collection" class="hover:text-white transition">Collection</a>
+                    <a href="#brand-story" class="hover:text-white transition">Brand Ethos</a>
+                    <a href="#order-signup" class="hover:text-white transition">Sign Up & Order</a>
+                    <button onclick="openAdminModal()" id="admin-header-btn" class="hover:text-white transition flex items-center gap-1.5 text-xs bg-dehood-charcoal border border-dehood-border px-3 py-1.5 rounded-lg">
+                        <i class="fa-solid fa-shield-halved text-dehood-lightgray"></i>
+                        <span id="admin-header-label">Admin Logs</span>
+                    </button>
+                </nav>
+
+                <!-- Right Actions: Cart & Mobile Menu -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Owner Device Status Badge (Only shown when this device is authorized) -->
+                    <button id="owner-badge-btn" onclick="openAdminModal('studio')" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition text-xs font-semibold">
+                        <i class="fa-solid fa-crown text-[11px]"></i>
+                        <span class="hidden sm:inline">Owner Device</span>
+                    </button>
+
+                    <!-- Direct Admin Call / WhatsApp Quick Pill -->
+                    <a href="https://wa.me/919779564142?text=Hello%20DE-HOOD%20Admin,%20I%20want%20to%20inquire%20about%20a%20product." target="_blank" rel="noopener"
+                       class="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-dehood-charcoal hover:bg-dehood-elevated border border-dehood-border text-xs text-dehood-lightgray transition">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                        <span>9779564142</span>
+                    </a>
+
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart(true)" class="relative p-3 rounded-xl bg-dehood-charcoal hover:bg-dehood-elevated border border-dehood-border text-dehood-lightgray transition flex items-center gap-2" aria-label="Open Shopping Bag">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline text-xs font-semibold">Bag</span>
+                        <span id="cart-badge" class="bg-dehood-lightgray text-dehood-black text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-xl bg-dehood-charcoal border border-dehood-border text-dehood-lightgray" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dehood-charcoal border-b border-dehood-border px-4 pt-3 pb-5 space-y-2">
+            <a href="#collection" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-dehood-elevated text-sm font-medium text-dehood-lightgray">Shop Collection</a>
+            <a href="#brand-story" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-dehood-elevated text-sm font-medium text-dehood-lightgray">Brand Ethos & Promotion</a>
+            <a href="#order-signup" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-dehood-elevated text-sm font-medium text-dehood-lightgray">Customer Sign Up & Order</a>
+            <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-dehood-elevated text-sm font-medium text-dehood-gray flex items-center justify-between">
+                <span><i class="fa-solid fa-shield-halved mr-2"></i>Admin & Owner Device Studio</span>
+                <span class="text-xs bg-dehood-black px-2 py-0.5 rounded border border-dehood-border">9779564142</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Branding & Promotion Section -->
+    <section class="relative bg-grid-pattern border-b border-dehood-border overflow-hidden">
+        <!-- Subtle Ambient Glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-dehood-lightgray/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-dehood-gray/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Copy & Brand Promotion -->
+                <div class="lg:col-span-7 space-y-6 animate-fade-in">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dehood-charcoal border border-dehood-border text-xs font-medium text-dehood-gray">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>LIMITED EDITION MONOCHROME SERIES • 480 GSM</span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+                        BUILT FOR THE <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-dehood-lightgray to-dehood-gray">
+                            MODERN STREETS.
+                        </span>
+                    </h1>
+
+                    <p class="text-dehood-gray text-base sm:text-lg max-w-xl leading-relaxed">
+                        <strong class="text-dehood-lightgray">DE-HOOD</strong> crafts heavyweight, architectural streetwear engineered in light black and raw ash tones. Sign up with your delivery address to claim your piece—every order is routed directly to our lead desk for instant dispatch.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#collection" class="px-6 py-3.5 rounded-xl bg-dehood-lightgray text-dehood-black font-semibold text-sm hover:bg-white transition shadow-lg shadow-black/40 flex items-center gap-2">
+                            <span>Explore Apparel</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <a href="#order-signup" class="px-6 py-3.5 rounded-xl bg-dehood-charcoal hover:bg-dehood-elevated text-dehood-lightgray border border-dehood-border font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-user-plus text-xs"></i>
+                            <span>Sign Up & Order Now</span>
+                        </a>
+                    </div>
+
+                    <!-- Direct Admin Contact Trust Bar -->
+                    <div class="pt-6 border-t border-dehood-border/80 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+                        <div class="flex items-center gap-3 bg-dehood-charcoal/70 p-3 rounded-xl border border-dehood-border/60">
+                            <div class="w-9 h-9 rounded-lg bg-dehood-elevated flex items-center justify-center text-dehood-lightgray">
+                                <i class="fa-solid fa-phone-volume text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-dehood-gray">Admin Order Hotline</p>
+                                <a href="tel:+919779564142" class="text-sm font-semibold text-white hover:underline">+91 9779564142</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 bg-dehood-charcoal/70 p-3 rounded-xl border border-dehood-border/60">
+                            <div class="w-9 h-9 rounded-lg bg-dehood-elevated flex items-center justify-center text-dehood-lightgray">
+                                <i class="fa-solid fa-envelope text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] uppercase tracking-wider text-dehood-gray">Official Dispatch Mail</p>
+                                <a href="mailto:gillakshdeep7@gmail.com" class="text-sm font-semibold text-white hover:underline truncate block">gillakshdeep7@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Featured Apparel Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-dehood-charcoal border border-dehood-border rounded-3xl p-6 sm:p-8 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-dehood-elevated text-xs font-semibold text-dehood-lightgray border border-dehood-border">SIGNATURE PIECE</span>
+                            <span id="hero-price-display" class="text-sm font-bold text-white">₹2,499</span>
+                        </div>
+
+                        <!-- Hero Hoodie Visual (Custom Uploaded Image or Crisp Vector Mockup) -->
+                        <div class="relative aspect-square rounded-2xl bg-gradient-to-b from-dehood-elevated to-dehood-black border border-dehood-border flex items-center justify-center p-6 overflow-hidden group">
+                            <div id="hero-visual-container" class="w-full h-full flex items-center justify-center">
+                                <svg viewBox="0 0 320 320" class="w-full h-full max-w-[260px] drop-shadow-2xl group-hover:scale-105 transition-transform duration-500">
+                                    <defs>
+                                        <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#383838"/>
+                                            <stop offset="50%" stop-color="#222222"/>
+                                            <stop offset="100%" stop-color="#141414"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Left Sleeve -->
+                                    <path d="M85 88 L35 165 L58 182 L95 128 Z" fill="url(#hoodieGrad)" stroke="#4A4A4A" stroke-width="2"/>
+                                    <!-- Right Sleeve -->
+                                    <path d="M235 88 L285 165 L262 182 L225 128 Z" fill="url(#hoodieGrad)" stroke="#4A4A4A" stroke-width="2"/>
+                                    <!-- Main Torso -->
+                                    <path d="M85 85 Q160 105 235 85 L228 258 Q160 266 92 258 Z" fill="url(#hoodieGrad)" stroke="#4A4A4A" stroke-width="2"/>
+                                    <!-- Hood -->
+                                    <path d="M108 85 C105 38, 215 38, 212 85 C190 104, 130 104, 108 85 Z" fill="#1C1C1C" stroke="#525252" stroke-width="2"/>
+                                    <path d="M122 83 C124 52, 196 52, 198 83 C180 96, 140 96, 122 83 Z" fill="#121212"/>
+                                    <!-- Drawstrings -->
+                                    <line x1="145" y1="96" x2="143" y2="132" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round"/>
+                                    <line x1="175" y1="96" x2="177" y2="132" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round"/>
+                                    <!-- Kangaroo Pocket -->
+                                    <path d="M115 190 L205 190 L215 245 L105 245 Z" fill="#1A1A1A" stroke="#3F3F3F" stroke-width="1.5"/>
+                                    <!-- Ribbed Hem & Cuffs -->
+                                    <rect x="92" y="250" width="136" height="12" rx="3" fill="#161616" stroke="#3F3F3F"/>
+                                    <rect x="33" y="164" width="26" height="10" rx="2" transform="rotate(36 33 164)" fill="#161616" stroke="#3F3F3F"/>
+                                    <rect x="264" y="179" width="26" height="10" rx="2" transform="rotate(-36 264 179)" fill="#161616" stroke="#3F3F3F"/>
+                                    <!-- Chest Brand Print -->
+                                    <text x="160" y="152" text-anchor="middle" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" letter-spacing="4">DE-HOOD</text>
+                                    <text x="160" y="166" text-anchor="middle" fill="#8E8E8E" font-family="Inter, sans-serif" font-weight="500" font-size="7" letter-spacing="2">EST. 2025 // RAW EDITION</text>
+                                </svg>
+                            </div>
+
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-dehood-black/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-dehood-border">
+                                <span class="text-xs text-dehood-gray">100% French Terry Cotton</span>
+                                <span class="text-xs font-semibold text-emerald-400">In Stock</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between gap-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-white">DE-HOOD Apex Oversized Hoodie</h3>
+                                <p class="text-xs text-dehood-gray">Light Black / Ash Wash • Drop Shoulder</p>
+                            </div>
+                            <button onclick="quickAddById('dh-hoodie-01')" class="px-4 py-2.5 rounded-xl bg-dehood-lightgray text-dehood-black font-bold text-xs hover:bg-white transition shrink-0">
+                                + Add to Bag
+                            </button>
+                        </div>
+
+                        <!-- Owner-Only Quick Photo & Price Shortcut on Hero Card -->
+                        <div id="hero-owner-controls" class="hidden mt-4 pt-3 border-t border-emerald-500/30 flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-emerald-300 font-medium"><i class="fa-solid fa-crown mr-1"></i>Owner Device Active</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="triggerQuickPhotoUpload('dh-hoodie-01')" class="px-2.5 py-1.5 rounded-lg bg-dehood-elevated hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 text-[11px] font-semibold transition">
+                                    <i class="fa-solid fa-camera mr-1"></i>Set Hero Photo
+                                </button>
+                                <button onclick="openAdminModal('studio')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-dehood-black text-[11px] font-bold hover:bg-emerald-400 transition">
+                                    Edit Prices
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section id="collection" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header & Category Filters -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dehood-gray">Official Catalog</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">DE-HOOD Apparel Lineup</h2>
+                <p id="owner-catalog-banner" class="hidden text-xs text-emerald-400 mt-1.5 font-medium">
+                    <i class="fa-solid fa-tag mr-1"></i>Owner Device Pricing Active — Lower exclusive prices & photo upload controls unlocked on this device.
+                </p>
+            </div>
+
+            <!-- Filter Buttons + Owner Add Product Button -->
+            <div class="flex flex-wrap items-center gap-2" id="category-filters">
+                <button onclick="filterProducts('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-lightgray text-dehood-black transition">All Pieces</button>
+                <button onclick="filterProducts('hoodies')" data-filter="hoodies" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-charcoal text-dehood-gray border border-dehood-border hover:text-white transition">Hoodies</button>
+                <button onclick="filterProducts('tees')" data-filter="tees" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-charcoal text-dehood-gray border border-dehood-border hover:text-white transition">Oversized Tees</button>
+                <button onclick="filterProducts('bottoms')" data-filter="bottoms" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-charcoal text-dehood-gray border border-dehood-border hover:text-white transition">Cargos & Joggers</button>
+                <button onclick="filterProducts('outerwear')" data-filter="outerwear" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-charcoal text-dehood-gray border border-dehood-border hover:text-white transition">Jackets</button>
+                <button id="catalog-add-product-btn" onclick="openAdminModal('studio')" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-dehood-black hover:bg-emerald-400 transition items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Add Hoodie / Item
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid (Populated dynamically via JS) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Cards injected by renderProducts() -->
+        </div>
+    </section>
+
+    <!-- Brand Ethos & Promotion Banner -->
+    <section id="brand-story" class="py-16 bg-dehood-charcoal border-y border-dehood-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-dehood-black border border-dehood-border rounded-2xl p-6 sm:p-8">
+                    <div class="w-12 h-12 rounded-xl bg-dehood-elevated border border-dehood-border flex items-center justify-center text-dehood-lightgray mb-5">
+                        <i class="fa-solid fa-layer-group text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Heavyweight GSM Craft</h3>
+                    <p class="text-sm text-dehood-gray leading-relaxed">
+                        Every DE-HOOD garment is cut from 420–480 GSM bio-washed combed cotton. Engineered to hold a crisp, boxy silhouette wash after wash without fading.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-dehood-black border border-dehood-border rounded-2xl p-6 sm:p-8">
+                    <div class="w-12 h-12 rounded-xl bg-dehood-elevated border border-dehood-border flex items-center justify-center text-dehood-lightgray mb-5">
+                        <i class="fa-solid fa-truck-fast text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Direct Admin Fulfillment</h3>
+                    <p class="text-sm text-dehood-gray leading-relaxed">
+                        No middleman delays. When you sign up and submit your address, your order details go straight to our admin desk (<span class="text-dehood-lightgray font-medium">9779564142</span>) for priority packing.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-dehood-black border border-dehood-border rounded-2xl p-6 sm:p-8">
+                    <div class="w-12 h-12 rounded-xl bg-dehood-elevated border border-dehood-border flex items-center justify-center text-dehood-lightgray mb-5">
+                        <i class="fa-solid fa-certificate text-lg"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-2">Monochrome Identity</h3>
+                    <p class="text-sm text-dehood-gray leading-relaxed">
+                        Our signature light black and ash gray palette pairs effortlessly across seasons. Minimalist branding, reinforced double-needle stitching, and custom metal aglets.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Sign Up & Direct Order Placement Section -->
+    <section id="order-signup" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            
+            <!-- Left Info & Order Summary Preview -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dehood-gray">Direct Order Portal</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Sign Up & Place Your Order</h2>
+                    <p class="text-sm text-dehood-gray mt-3 leading-relaxed">
+                        Create your <strong class="text-dehood-lightgray">DE-HOOD</strong> customer profile and enter your complete shipping address below. Your registration & order summary are automatically formatted and dispatched to our official admin number and email so we can ship your order immediately.
+                    </p>
+                </div>
+
+                <!-- Active Bag Summary Box -->
+                <div class="bg-dehood-charcoal border border-dehood-border rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-dehood-border pb-3">
+                        <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping text-dehood-gray"></i>
+                            <span>Selected Items in Bag</span>
+                        </h3>
+                        <button onclick="toggleCart(true)" class="text-xs text-dehood-lightgray underline hover:text-white">Edit Bag</button>
+                    </div>
+
+                    <div id="checkout-bag-preview" class="space-y-2.5 max-h-56 overflow-y-auto pr-1 text-sm">
+                        <!-- Dynamically rendered -->
+                    </div>
+
+                    <div class="border-t border-dehood-border pt-3 flex items-center justify-between">
+                        <span class="text-xs uppercase tracking-wider text-dehood-gray">Total Payable</span>
+                        <span id="checkout-total-preview" class="font-display font-bold text-xl text-white">₹0</span>
+                    </div>
+                </div>
+
+                <!-- Admin Routing Card -->
+                <div class="bg-dehood-charcoal/60 border border-dehood-border rounded-2xl p-5 space-y-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-dehood-lightgray flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-emerald-400"></i>
+                        <span>Verified Admin Dispatch Destinations</span>
+                    </p>
+                    <div class="text-xs text-dehood-gray space-y-1.5">
+                        <p><strong class="text-dehood-lightgray">Admin WhatsApp / SMS:</strong> +91 9779564142</p>
+                        <p><strong class="text-dehood-lightgray">Admin Order Email:</strong> gillakshdeep7@gmail.com</p>
+                        <p class="text-[11px] text-dehood-gray/80 pt-1">Submitting the form records your order in the DE-HOOD Admin Dashboard and opens one-tap WhatsApp & Email dispatch to confirm delivery.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Customer Sign-Up & Address Form -->
+            <div class="lg:col-span-7">
+                <form id="customer-order-form" onsubmit="handleOrderSubmit(event)" class="bg-dehood-charcoal border border-dehood-border rounded-3xl p-6 sm:p-8 shadow-xl space-y-5">
+                    <div class="border-b border-dehood-border pb-4">
+                        <h3 class="font-display font-bold text-xl text-white">Customer Sign-Up & Shipping Details</h3>
+                        <p class="text-xs text-dehood-gray mt-1">All fields marked * are sent to Admin (+91 9779564142) to process your order.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="cust-name" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Full Name *</label>
+                            <input type="text" id="cust-name" required placeholder="e.g. Aarav Sharma"
+                                class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="cust-phone" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Mobile / WhatsApp Number *</label>
+                            <input type="tel" id="cust-phone" required placeholder="e.g. +91 9876543210"
+                                class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Customer Email -->
+                        <div>
+                            <label for="cust-email" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Email Address *</label>
+                            <input type="email" id="cust-email" required placeholder="you@example.com"
+                                class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition">
+                        </div>
+
+                        <!-- City & Pincode -->
+                        <div>
+                            <label for="cust-city" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">City & PIN Code *</label>
+                            <input type="text" id="cust-city" required placeholder="e.g. Chandigarh - 160017"
+                                class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition">
+                        </div>
+                    </div>
+
+                    <!-- Complete Street Address -->
+                    <div>
+                        <label for="cust-address" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Complete Delivery Address (House No, Street, Landmark) *</label>
+                        <textarea id="cust-address" rows="3" required placeholder="House/Flat No., Street Name, Sector/Area, Nearest Landmark..."
+                            class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition"></textarea>
+                    </div>
+
+                    <!-- Optional Quick Item Selector if Bag is Empty -->
+                    <div id="quick-product-selector-wrap">
+                        <label for="cust-product-note" class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Preferred Product / Size Notes (Optional)</label>
+                        <input type="text" id="cust-product-note" placeholder="e.g. Apex Oversized Hoodie - Size L, or general member sign-up"
+                            class="w-full px-4 py-3 rounded-xl bg-dehood-black border border-dehood-border text-white placeholder-dehood-gray/50 text-sm focus:outline-none focus:border-dehood-lightgray transition">
+                    </div>
+
+                    <!-- Payment Method Selection -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-dehood-gray mb-2">Preferred Order Payment Mode</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-mode" value="Cash on Delivery (COD)" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-dehood-black border border-dehood-border peer-checked:border-dehood-lightgray peer-checked:bg-dehood-elevated text-center text-xs font-semibold text-dehood-lightgray transition">
+                                    <i class="fa-solid fa-money-bill-wave mr-1.5"></i> Cash on Delivery
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-mode" value="UPI / Online Transfer" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-dehood-black border border-dehood-border peer-checked:border-dehood-lightgray peer-checked:bg-dehood-elevated text-center text-xs font-semibold text-dehood-lightgray transition">
+                                    <i class="fa-solid fa-qrcode mr-1.5"></i> UPI / Direct Pay
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 px-6 rounded-xl bg-dehood-lightgray hover:bg-white text-dehood-black font-bold text-sm tracking-wide transition shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Complete Sign-Up & Send Order to Admin</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dehood-charcoal border-t border-dehood-border pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-dehood-border">
+                <!-- Brand -->
+                <div class="md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-dehood-lightgray text-dehood-black flex items-center justify-center font-display font-bold text-lg">DH</div>
+                        <span class="font-display font-bold text-xl tracking-widest text-white">DE-HOOD</span>
+                    </div>
+                    <p class="text-sm text-dehood-gray max-w-md leading-relaxed">
+                        Heavyweight monochrome streetwear engineered in light black and raw ash tones. Built for durability, comfort, and unmistakable street presence.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Navigation</h4>
+                    <ul class="space-y-2 text-sm text-dehood-gray">
+                        <li><a href="#collection" class="hover:text-white transition">Shop All Apparel</a></li>
+                        <li><a href="#brand-story" class="hover:text-white transition">Brand Ethos</a></li>
+                        <li><a href="#order-signup" class="hover:text-white transition">Sign Up & Order</a></li>
+                        <li><button onclick="openAdminModal()" class="hover:text-white transition">Admin Order Logs & Device Studio</button></li>
+                    </ul>
+                </div>
+
+                <!-- Official Admin Contact -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-3">Admin & Support</h4>
+                    <ul class="space-y-2.5 text-sm text-dehood-gray">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-dehood-lightgray w-4"></i>
+                            <a href="tel:+919779564142" class="hover:text-white transition">+91 9779564142</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
+                            <a href="https://wa.me/919779564142" target="_blank" rel="noopener" class="hover:text-white transition">WhatsApp Admin Desk</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-dehood-lightgray w-4"></i>
+                            <a href="mailto:gillakshdeep7@gmail.com" class="hover:text-white transition break-all">gillakshdeep7@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dehood-gray">
+                <p>&copy; 2025 DE-HOOD Streetwear Co. All Rights Reserved.</p>
+                <div class="flex items-center gap-3">
+                    <p>Official Admin Contact: <span class="text-dehood-lightgray">9779564142</span> | <span class="text-dehood-lightgray">gillakshdeep7@gmail.com</span></p>
+                    <button onclick="openAdminModal('studio')" title="Owner Device Access" class="p-1.5 rounded-lg bg-dehood-black border border-dehood-border text-dehood-gray hover:text-white transition">
+                        <i class="fa-solid fa-key text-[11px]"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slide-Over Shopping Bag Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-dehood-charcoal border-l border-dehood-border flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-dehood-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-dehood-lightgray"></i>
+                    <h3 class="font-display font-bold text-lg text-white">Your DE-HOOD Bag</h3>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-dehood-black border border-dehood-border text-dehood-gray hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Footer -->
+            <div class="p-5 border-t border-dehood-border bg-dehood-black space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm text-dehood-gray">Subtotal</span>
+                    <span id="cart-subtotal" class="font-display font-bold text-xl text-white">₹0</span>
+                </div>
+                <p class="text-[11px] text-dehood-gray">Proceed to Sign-Up & Address form to dispatch your order to Admin (+91 9779564142).</p>
+                <button onclick="proceedToOrderForm()" class="w-full py-3.5 rounded-xl bg-dehood-lightgray hover:bg-white text-dehood-black font-bold text-sm transition flex items-center justify-center gap-2">
+                    <span>Proceed to Sign-Up & Checkout</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation & Admin Dispatch Modal -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeSuccessModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative bg-dehood-charcoal border border-dehood-border rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-5 z-10 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <button onclick="closeSuccessModal()" class="p-2 rounded-xl bg-dehood-black border border-dehood-border text-dehood-gray hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div>
+                <h3 class="font-display font-bold text-2xl text-white">Order & Sign-Up Ready!</h3>
+                <p class="text-sm text-dehood-gray mt-1">
+                    Your details and delivery address have been logged for <strong class="text-white">DE-HOOD Admin</strong>. Tap below to send directly via WhatsApp (<span class="text-dehood-lightgray">9779564142</span>) or Email (<span class="text-dehood-lightgray">gillakshdeep7@gmail.com</span>).
+                </p>
+            </div>
+
+            <!-- Formatted Order Receipt Box -->
+            <div class="bg-dehood-black border border-dehood-border rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] uppercase tracking-wider text-dehood-gray font-semibold">Dispatch Summary</span>
+                    <button onclick="copyOrderSummary()" class="text-xs text-dehood-lightgray hover:text-white underline flex items-center gap-1">
+                        <i class="fa-regular fa-copy"></i> <span id="copy-btn-text">Copy Details</span>
+                    </button>
+                </div>
+                <pre id="modal-order-summary" class="text-xs text-dehood-lightgray whitespace-pre-wrap font-mono leading-relaxed"></pre>
+            </div>
+
+            <!-- Direct Dispatch Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a id="modal-whatsapp-link" href="#" target="_blank" rel="noopener"
+                   class="py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Send to 9779564142</span>
+                </a>
+                <a id="modal-email-link" href="#"
+                   class="py-3.5 px-4 rounded-xl bg-dehood-lightgray hover:bg-white text-dehood-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                    <span>Email gillakshdeep7</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard & Device-Locked Owner Studio Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative bg-dehood-charcoal border border-dehood-border rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl space-y-5 z-10 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-dehood-border pb-4">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded bg-dehood-elevated border border-dehood-border text-[10px] font-bold uppercase tracking-wider text-dehood-lightgray">Admin Console</span>
+                        <span class="text-xs text-dehood-gray">Admin: +91 9779564142 • gillakshdeep7@gmail.com</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl text-white mt-1">DE-HOOD Control Center</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2.5 rounded-xl bg-dehood-black border border-dehood-border text-dehood-gray hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Navigation Tabs -->
+            <div class="flex flex-wrap items-center gap-2 border-b border-dehood-border pb-3">
+                <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-xl text-xs font-bold bg-dehood-lightgray text-dehood-black transition">
+                    <i class="fa-solid fa-clipboard-list mr-1.5"></i>Customer Sign-Ups & Orders
+                </button>
+                <button onclick="switchAdminTab('studio')" id="tab-btn-studio" class="px-4 py-2 rounded-xl text-xs font-bold bg-dehood-black text-dehood-gray border border-dehood-border hover:text-white transition">
+                    <i class="fa-solid fa-lock mr-1.5"></i>Owner Device Studio (Photos & Prices)
+                </button>
+            </div>
+
+            <!-- TAB 1: Customer Orders & Sign-Up Logs -->
+            <div id="admin-tab-orders" class="space-y-4">
+                <div id="admin-orders-list" class="space-y-3 max-h-[50vh] overflow-y-auto pr-1">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-dehood-border text-xs text-dehood-gray">
+                    <span>Orders stored locally & ready for WhatsApp/Email dispatch.</span>
+                    <button onclick="clearAdminLogs()" class="text-red-400 hover:text-red-300 underline">Clear Local Logs</button>
+                </div>
+            </div>
+
+            <!-- TAB 2: Device-Locked Owner Studio (Only this authorized device can edit photos & prices) -->
+            <div id="admin-tab-studio" class="hidden space-y-5">
+                
+                <!-- Locked State: Requires Admin PIN (9779564142) to bind this device -->
+                <div id="owner-lock-screen" class="bg-dehood-black border border-dehood-border rounded-2xl p-6 sm:p-8 text-center max-w-md mx-auto space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-dehood-elevated border border-dehood-border text-dehood-lightgray flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-xl text-white">Authorize This Device Only</h4>
+                        <p class="text-xs text-dehood-gray mt-1.5 leading-relaxed">
+                            Only your authorized device can upload hoodie/product photos, set lower owner prices, and add items. Enter your Admin Phone PIN to bind owner access exclusively to <strong class="text-white">this browser/device</strong>.
+                        </p>
+                    </div>
+                    <form onsubmit="authorizeOwnerDevice(event)" class="space-y-3">
+                        <input type="password" id="owner-pin-input" required placeholder="Enter Admin PIN (9779564142)"
+                            class="w-full px-4 py-3 rounded-xl bg-dehood-charcoal border border-dehood-border text-white text-center tracking-widest text-sm focus:outline-none focus:border-dehood-lightgray">
+                        <button type="submit" class="w-full py-3 rounded-xl bg-dehood-lightgray hover:bg-white text-dehood-black font-bold text-xs uppercase tracking-wider transition">
+                            Unlock & Bind This Device
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Unlocked Owner Studio: Visible ONLY on this authorized device -->
+                <div id="owner-studio-panel" class="hidden space-y-6">
+                    <!-- Top Status & Code Export Bar -->
+                    <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-check"></i>
+                                <span>DEVICE LOCKED TO OWNER • EXCLUSIVE LOWER PRICING ACTIVE</span>
+                            </p>
+                            <p class="text-[11px] text-dehood-gray mt-0.5">
+                                Photos & prices you set here are saved on this device. You see the lower "Your Device Price", while public visitors see the "Public Price" and cannot edit anything.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="exportUpdatedHTML()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dehood-black font-bold text-xs transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download Updated HTML</span>
+                            </button>
+                            <button onclick="lockOwnerDevice()" class="px-3 py-2 rounded-xl bg-dehood-black border border-dehood-border text-dehood-gray hover:text-white text-xs font-semibold transition">
+                                Lock Device
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Add New Hoodie / Product Form -->
+                    <form onsubmit="handleAddNewProduct(event)" class="bg-dehood-black border border-dehood-border rounded-2xl p-5 space-y-4">
+                        <h4 class="font-display font-bold text-base text-white flex items-center gap-2">
+                            <i class="fa-solid fa-plus-circle text-emerald-400"></i>
+                            <span>Add New Hoodie or Clothing Product</span>
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-dehood-gray mb-1">Product Name *</label>
+                                <input type="text" id="new-prod-name" required placeholder="e.g. DE-HOOD Heavy Zip Hoodie"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-dehood-charcoal border border-dehood-border text-white text-xs focus:outline-none focus:border-dehood-lightgray">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-dehood-gray mb-1">Category *</label>
+                                <select id="new-prod-category" class="w-full px-3.5 py-2.5 rounded-xl bg-dehood-charcoal border border-dehood-border text-white text-xs focus:outline-none focus:border-dehood-lightgray">
+                                    <option value="hoodies">Hoodies</option>
+                                    <option value="tees">Oversized Tees</option>
+                                    <option value="bottoms">Cargos & Joggers</option>
+                                    <option value="outerwear">Jackets</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-dehood-gray mb-1">Fabric / Tagline *</label>
+                                <input type="text" id="new-prod-fabric" required placeholder="e.g. 500 GSM Loopknit"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-dehood-charcoal border border-dehood-border text-white text-xs focus:outline-none focus:border-dehood-lightgray">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-dehood-gray mb-1">Public Price (₹) *</label>
+                                <input type="number" id="new-prod-public-price" required min="1" placeholder="e.g. 2699"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-dehood-charcoal border border-dehood-border text-white text-xs focus:outline-none focus:border-dehood-lightgray">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-emerald-400 mb-1">Your Device Lower Price (₹) *</label>
+                                <input type="number" id="new-prod-owner-price" required min="1" placeholder="e.g. 1799"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-dehood-charcoal border border-emerald-500/40 text-emerald-300 text-xs focus:outline-none focus:border-emerald-400">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-wider text-dehood-gray mb-1">Upload Photo (Optional)</label>
+                                <input type="file" id="new-prod-photo" accept="image/*"
+                                    class="w-full text-xs text-dehood-gray file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-dehood-elevated file:text-white hover:file:bg-dehood-border cursor-pointer">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-dehood-lightgray hover:bg-white text-dehood-black font-bold text-xs transition">
+                            + Add Product to Storefront
+                        </button>
+                    </form>
+
+                    <!-- Manage Existing Products (Upload Photo, Change Public & Lower Owner Price) -->
+                    <div class="space-y-3">
+                        <h4 class="font-display font-bold text-base text-white">Manage Hoodies & Product Prices / Photos</h4>
+                        <div id="owner-products-editor-list" class="space-y-3 max-h-[42vh] overflow-y-auto pr-1">
+                            <!-- Populated dynamically when Owner Device is unlocked -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden File Input for Quick Photo Upload on Any Product Card -->
+    <input type="file" id="quick-photo-file-input" accept="image/*" class="hidden" onchange="handleQuickPhotoSelected(event)">
+
+    <!-- Non-Intrusive Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-dehood-elevated border border-dehood-lightgray/30 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Added to bag</span>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // =========================================================================
+        // DE-HOOD STORE DATA, DEVICE-LOCKED OWNER CONTROLS & ADMIN DISPATCH
+        // =========================================================================
+        const ADMIN_PHONE = "9779564142";
+        const ADMIN_WHATSAPP = "919779564142";
+        const ADMIN_EMAIL = "gillakshdeep7@gmail.com";
+
+        // Device-Lock Keys (Bound strictly to this browser's localStorage)
+        const OWNER_DEVICE_TOKEN_KEY = "dehood_owner_device_token_v1";
+        const OWNER_PRODUCTS_STORAGE_KEY = "dehood_custom_products_v1";
+
+        // Default Storefront Products (with both Public Retail Price & Owner Device Lower Price)
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "dh-hoodie-01",
+                name: "DE-HOOD Apex Oversized Hoodie",
+                category: "hoodies",
+                price: 2499,
+                ownerPrice: 1699,
+                badge: "BESTSELLER",
+                fabric: "480 GSM French Terry • Light Black",
+                sizes: ["S", "M", "L", "XL"],
+                svgType: "hoodie",
+                customImage: null
+            },
+            {
+                id: "dh-hoodie-02",
+                name: "Ash Slate Boxy Pullover",
+                category: "hoodies",
+                price: 2299,
+                ownerPrice: 1549,
+                badge: "NEW DROP",
+                fabric: "450 GSM Brushed Fleece • Light Gray",
+                sizes: ["S", "M", "L", "XL"],
+                svgType: "hoodie-gray",
+                customImage: null
+            },
+            {
+                id: "dh-tee-01",
+                name: "Monolith Heavy Drop-Shoulder Tee",
+                category: "tees",
+                price: 1199,
+                ownerPrice: 799,
+                badge: "ESSENTIAL",
+                fabric: "280 GSM Combed Cotton • Charcoal",
+                sizes: ["S", "M", "L", "XL"],
+                svgType: "tee",
+                customImage: null
+            },
+            {
+                id: "dh-tee-02",
+                name: "Raw Ash Puff-Print Oversized Tee",
+                category: "tees",
+                price: 1299,
+                ownerPrice: 849,
+                badge: "LIMITED",
+                fabric: "300 GSM Bio-Wash • Light Gray",
+                sizes: ["M", "L", "XL"],
+                svgType: "tee-gray",
+                customImage: null
+            },
+            {
+                id: "dh-cargo-01",
+                name: "Tactical 6-Pocket Parachute Cargo",
+                category: "bottoms",
+                price: 2199,
+                ownerPrice: 1499,
+                badge: "TOP RATED",
+                fabric: "Ripstop Cotton Twill • Light Black",
+                sizes: ["30", "32", "34", "36"],
+                svgType: "cargo",
+                customImage: null
+            },
+            {
+                id: "dh-jogger-01",
+                name: "DE-HOOD Heavyweight Street Joggers",
+                category: "bottoms",
+                price: 1799,
+                ownerPrice: 1199,
+                badge: "COMFORT",
+                fabric: "420 GSM Loopknit • Ash Gray",
+                sizes: ["S", "M", "L", "XL"],
+                svgType: "jogger",
+                customImage: null
+            },
+            {
+                id: "dh-jacket-01",
+                name: "Stealth Bomber Utility Jacket",
+                category: "outerwear",
+                price: 3499,
+                ownerPrice: 2399,
+                badge: "OUTERWEAR",
+                fabric: "Water-Repellent Matte Nylon • Black",
+                sizes: ["M", "L", "XL"],
+                svgType: "jacket",
+                customImage: null
+            },
+            {
+                id: "dh-hoodie-03",
+                name: "Nocturne Zip-Up Studio Hoodie",
+                category: "hoodies",
+                price: 2599,
+                ownerPrice: 1749,
+                badge: "STUDIO",
+                fabric: "460 GSM Double-Knit • Matte Black",
+                sizes: ["S", "M", "L", "XL"],
+                svgType: "hoodie",
+                customImage: null
+            }
+        ];
+
+        // Load saved product edits on this device if available, else use defaults
+        let PRODUCTS = loadProductsForDevice();
+        let cart = JSON.parse(localStorage.getItem("dehood_cart") || "[]");
+        let adminOrders = JSON.parse(localStorage.getItem("dehood_admin_orders") || "[]");
+        let selectedSizes = {};
+        let currentFilter = "all";
+        let latestDispatchText = "";
+        let pendingPhotoProductId = null;
+
+        // Check whether THIS specific device/browser has been authorized as Owner
+        function isOwnerDevice() {
+            const token = localStorage.getItem(OWNER_DEVICE_TOKEN_KEY);
+            return Boolean(token && token.startsWith("DH-OWNER-9779564142-"));
+        }
+
+        // Get effective price: Lower Owner Price on this authorized device, Public Price for everyone else
+        function getEffectivePrice(product) {
+            if (isOwnerDevice() && typeof product.ownerPrice === "number" && product.ownerPrice > 0) {
+                return product.ownerPrice;
+            }
+            return product.price;
+        }
+
+        function loadProductsForDevice() {
+            try {
+                const saved = localStorage.getItem(OWNER_PRODUCTS_STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn("Could not load custom products:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        }
+
+        function saveProductsToDevice() {
+            try {
+                localStorage.setItem(OWNER_PRODUCTS_STORAGE_KEY, JSON.stringify(PRODUCTS));
+            } catch (e) {
+                showToast("Storage full! Try using a smaller photo.");
+            }
+        }
+
+        // Initialize default size selections
+        function syncSelectedSizes() {
+            PRODUCTS.forEach(p => {
+                if (!selectedSizes[p.id]) {
+                    selectedSizes[p.id] = (p.sizes && p.sizes[1]) || (p.sizes && p.sizes[0]) || "L";
+                }
+            });
+        }
+        syncSelectedSizes();
+
+        // Update UI elements based on whether this device is Owner-authorized
+        function syncOwnerUI() {
+            const owner = isOwnerDevice();
+            const ownerBadge = document.getElementById("owner-badge-btn");
+            const heroOwnerControls = document.getElementById("hero-owner-controls");
+            const catalogBanner = document.getElementById("owner-catalog-banner");
+            const addProdBtn = document.getElementById("catalog-add-product-btn");
+            const adminHeaderLabel = document.getElementById("admin-header-label");
+
+            if (owner) {
+                ownerBadge.classList.remove("hidden");
+                ownerBadge.classList.add("flex");
+                heroOwnerControls.classList.remove("hidden");
+                catalogBanner.classList.remove("hidden");
+                addProdBtn.classList.remove("hidden");
+                addProdBtn.classList.add("inline-flex");
+                adminHeaderLabel.textContent = "Owner Studio";
+            } else {
+                ownerBadge.classList.add("hidden");
+                ownerBadge.classList.remove("flex");
+                heroOwnerControls.classList.add("hidden");
+                catalogBanner.classList.add("hidden");
+                addProdBtn.classList.add("hidden");
+                addProdBtn.classList.remove("inline-flex");
+                adminHeaderLabel.textContent = "Admin Logs";
+            }
+
+            // Update Hero featured hoodie visual & price
+            const heroProd = PRODUCTS.find(p => p.id === "dh-hoodie-01") || PRODUCTS[0];
+            if (heroProd) {
+                const heroPriceEl = document.getElementById("hero-price-display");
+                const effPrice = getEffectivePrice(heroProd);
+                if (owner && heroProd.ownerPrice < heroProd.price) {
+                    heroPriceEl.innerHTML = `<span class="text-xs text-dehood-gray line-through mr-1.5">₹${heroProd.price.toLocaleString("en-IN")}</span><span class="text-emerald-400">₹${effPrice.toLocaleString("en-IN")}</span>`;
+                } else {
+                    heroPriceEl.textContent = `₹${effPrice.toLocaleString("en-IN")}`;
+                }
+
+                const heroVisualEl = document.getElementById("hero-visual-container");
+                if (heroProd.customImage) {
+                    heroVisualEl.innerHTML = `<img src="${heroProd.customImage}" alt="${heroProd.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition-transform duration-500">`;
+                }
+            }
+        }
+
+        // Generate clean inline SVG artwork for apparel items
+        function getProductSVG(type) {
+            const isGray = type.includes("gray") || type === "jogger";
+            const fillMain = isGray ? "#525252" : "#222222";
+            const strokeMain = isGray ? "#8A8A8A" : "#444444";
+
+            if (type.startsWith("hoodie")) {
+                return `
+                <svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-xl">
+                    <path d="M52 56 L22 105 L36 116 L58 82 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M148 56 L178 105 L164 116 L142 82 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M52 54 Q100 66 148 54 L143 162 Q100 168 57 162 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M68 54 C66 24, 134 24, 132 54 C118 65, 82 65, 68 54 Z" fill="#181818" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <line x1="91" y1="62" x2="90" y2="85" stroke="#E5E5E5" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="109" y1="62" x2="110" y2="85" stroke="#E5E5E5" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M72 120 L128 120 L134 154 L66 154 Z" fill="#1A1A1A" stroke="${strokeMain}" stroke-width="1.2"/>
+                    <text x="100" y="96" text-anchor="middle" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10" letter-spacing="2">DE-HOOD</text>
+                </svg>`;
+            }
+            if (type.startsWith("tee")) {
+                return `
+                <svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-xl">
+                    <path d="M55 46 L20 76 L36 92 L58 72 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M145 46 L180 76 L164 92 L142 72 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M55 46 Q100 58 145 46 L142 164 L58 164 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <path d="M80 46 Q100 62 120 46" fill="none" stroke="${strokeMain}" stroke-width="2.5"/>
+                    <text x="100" y="98" text-anchor="middle" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="2.5">DE-HOOD</text>
+                    <line x1="78" y1="106" x2="122" y2="106" stroke="#A3A3A3" stroke-width="1"/>
+                </svg>`;
+            }
+            if (type === "cargo" || type === "jogger") {
+                return `
+                <svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-xl">
+                    <path d="M64 34 L136 34 L146 168 L114 168 L100 92 L86 168 L54 168 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                    <rect x="64" y="34" width="72" height="10" fill="#181818" stroke="${strokeMain}"/>
+                    ${type === "cargo" ? `
+                        <rect x="55" y="88" width="16" height="26" rx="2" fill="#181818" stroke="${strokeMain}"/>
+                        <rect x="129" y="88" width="16" height="26" rx="2" fill="#181818" stroke="${strokeMain}"/>
+                    ` : `
+                        <rect x="54" y="160" width="32" height="8" rx="2" fill="#181818" stroke="${strokeMain}"/>
+                        <rect x="114" y="160" width="32" height="8" rx="2" fill="#181818" stroke="${strokeMain}"/>
+                    `}
+                    <text x="76" y="64" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="7" letter-spacing="1">DH-01</text>
+                </svg>`;
+            }
+            // Jacket
+            return `
+            <svg viewBox="0 0 200 200" class="w-36 h-36 drop-shadow-xl">
+                <path d="M52 50 L20 104 L36 116 L58 78 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                <path d="M148 50 L180 104 L164 116 L142 78 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                <path d="M52 50 L148 50 L144 162 L56 162 Z" fill="${fillMain}" stroke="${strokeMain}" stroke-width="1.8"/>
+                <line x1="100" y1="50" x2="100" y2="162" stroke="#A3A3A3" stroke-width="2"/>
+                <rect x="76" y="42" width="48" height="10" rx="3" fill="#161616" stroke="${strokeMain}"/>
+                <text x="78" y="84" text-anchor="middle" fill="#E5E5E5" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="8" letter-spacing="1.5">DE-HOOD</text>
+            </svg>`;
+        }
+
+        // Render Product Cards
+        function renderProducts(filter = "all") {
+            currentFilter = filter;
+            const grid = document.getElementById("product-grid");
+            const owner = isOwnerDevice();
+            const filtered = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => {
+                const activeSize = selectedSizes[product.id] || "L";
+                const effPrice = getEffectivePrice(product);
+                const hasOwnerDiscount = owner && product.ownerPrice && product.ownerPrice < product.price;
+
+                const visualMarkup = product.customImage
+                    ? `<img src="${product.customImage}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">`
+                    : `<div class="group-hover:scale-105 transition-transform duration-300">${getProductSVG(product.svgType || "hoodie")}</div>`;
+
+                const priceMarkup = hasOwnerDiscount
+                    ? `<div class="text-right">
+                           <span class="block text-[10px] text-dehood-gray line-through">₹${product.price.toLocaleString("en-IN")}</span>
+                           <span class="font-display font-bold text-lg text-emerald-400">₹${effPrice.toLocaleString("en-IN")}</span>
+                       </div>`
+                    : `<span class="font-display font-bold text-lg text-white shrink-0">₹${effPrice.toLocaleString("en-IN")}</span>`;
+
+                const ownerCardBar = owner
+                    ? `<div class="mt-3 pt-2.5 border-t border-emerald-500/30 flex items-center justify-between gap-2">
+                           <button onclick="triggerQuickPhotoUpload('${product.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-dehood-black hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition flex items-center justify-center gap-1">
+                               <i class="fa-solid fa-camera"></i> Photo
+                           </button>
+                           <button onclick="openAdminModal('studio')" class="flex-1 py-1.5 px-2 rounded-lg bg-dehood-black hover:bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition flex items-center justify-center gap-1">
+                               <i class="fa-solid fa-tag"></i> Price
+                           </button>
+                       </div>`
+                    : "";
+
+                return `
+                <div class="bg-dehood-charcoal border border-dehood-border rounded-2xl overflow-hidden flex flex-col justify-between hover:border-dehood-gray/50 transition group">
+                    <div>
+                        <!-- Product Image Area -->
+                        <div class="relative aspect-square bg-gradient-to-b from-dehood-elevated to-dehood-black border-b border-dehood-border flex items-center justify-center overflow-hidden ${product.customImage ? 'p-0' : 'p-4'}">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-dehood-black/85 border border-dehood-border text-[10px] font-bold tracking-wider text-dehood-lightgray">
+                                ${product.badge || "DE-HOOD"}
+                            </span>
+                            ${hasOwnerDiscount ? `<span class="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-md bg-emerald-500 text-dehood-black text-[10px] font-bold">OWNER PRICE</span>` : ""}
+                            ${visualMarkup}
+                        </div>
+
+                        <!-- Product Details -->
+                        <div class="p-5 pb-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-display font-bold text-base text-white leading-snug">${product.name}</h3>
+                                ${priceMarkup}
+                            </div>
+                            <p class="text-xs text-dehood-gray mt-1">${product.fabric}</p>
+
+                            <!-- Size Selector -->
+                            <div class="mt-4">
+                                <span class="text-[10px] uppercase tracking-wider text-dehood-gray block mb-1.5">Select Size</span>
+                                <div class="flex items-center gap-1.5">
+                                    ${(product.sizes || ["S", "M", "L", "XL"]).map(size => `
+                                        <button onclick="selectSize('${product.id}', '${size}')"
+                                            class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                                                activeSize === size
+                                                ? "bg-dehood-lightgray text-dehood-black border-dehood-lightgray"
+                                                : "bg-dehood-black text-dehood-gray border-dehood-border hover:text-white"
+                                            }">
+                                            ${size}
+                                        </button>
+                                    `).join("")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add to Bag Action -->
+                    <div class="p-5 pt-2">
+                        <button onclick="addToCart('${product.id}')" class="w-full py-3 rounded-xl bg-dehood-elevated hover:bg-dehood-lightgray text-white hover:text-dehood-black border border-dehood-border font-semibold text-xs tracking-wide transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span>Add to Bag • ₹${effPrice.toLocaleString("en-IN")}</span>
+                        </button>
+                        ${ownerCardBar}
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        // Filter Category Buttons
+        function filterProducts(category) {
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = "filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-lightgray text-dehood-black transition";
+                } else {
+                    btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-dehood-charcoal text-dehood-gray border border-dehood-border hover:text-white transition";
+                }
+            });
+            renderProducts(category);
+        }
+
+        // Select Size on Product Card
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts(currentFilter);
+        }
+
+        // Quick Add Hero Product
+        function quickAddById(productId) {
+            addToCart(productId);
+            toggleCart(true);
+        }
+
+        // Add Item to Shopping Cart (uses effective device price)
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const size = selectedSizes[productId] || "L";
+            const unitPrice = getEffectivePrice(product);
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+                cart[existingIndex].price = unitPrice;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: unitPrice,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            saveAndRenderCart();
+            showToast(`${product.name} (${size}) added to bag`);
+        }
+
+        function updateCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem("dehood_cart", JSON.stringify(cart));
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById("cart-badge").textContent = totalItems;
+            document.getElementById("cart-subtotal").textContent = `₹${totalAmount.toLocaleString("en-IN")}`;
+            document.getElementById("checkout-total-preview").textContent = `₹${totalAmount.toLocaleString("en-IN")}`;
+
+            const drawerList = document.getElementById("cart-items-container");
+            const checkoutPreview = document.getElementById("checkout-bag-preview");
+
+            if (cart.length === 0) {
+                drawerList.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-dehood-black border border-dehood-border flex items-center justify-center mx-auto text-dehood-gray">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="text-sm text-dehood-gray">Your DE-HOOD bag is currently empty.</p>
+                        <button onclick="toggleCart(false)" class="text-xs text-white underline">Browse Collection</button>
+                    </div>`;
+                checkoutPreview.innerHTML = `<p class="text-xs text-dehood-gray italic">No items in bag yet. You can add items above or still sign up with your address for priority catalog orders.</p>`;
+                return;
+            }
+
+            drawerList.innerHTML = cart.map((item, idx) => `
+                <div class="bg-dehood-black border border-dehood-border rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-display font-bold text-sm text-white">${item.name}</h4>
+                        <p class="text-xs text-dehood-gray mt-0.5">Size: <span class="text-dehood-lightgray font-semibold">${item.size}</span> • ₹${item.price.toLocaleString("en-IN")}</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-dehood-charcoal border border-dehood-border rounded-xl p-1">
+                        <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg hover:bg-dehood-elevated text-dehood-lightgray text-xs font-bold">-</button>
+                        <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg hover:bg-dehood-elevated text-dehood-lightgray text-xs font-bold">+</button>
+                    </div>
+                </div>
+            `).join("");
+
+            checkoutPreview.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between text-xs bg-dehood-black/80 px-3 py-2 rounded-xl border border-dehood-border/70">
+                    <span class="text-dehood-lightgray font-medium">${item.qty}x ${item.name} <span class="text-dehood-gray">(${item.size})</span></span>
+                    <span class="text-white font-semibold">₹${(item.price * item.qty).toLocaleString("en-IN")}</span>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById("cart-drawer");
+            if (open) {
+                drawer.classList.remove("hidden");
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            menu.classList.toggle("hidden");
+        }
+
+        function proceedToOrderForm() {
+            toggleCart(false);
+            document.getElementById("order-signup").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // DEVICE-LOCKED OWNER STUDIO FUNCTIONS
+        // =========================================================================
+
+        function authorizeOwnerDevice(event) {
+            event.preventDefault();
+            const enteredPin = document.getElementById("owner-pin-input").value.trim();
+            if (enteredPin === ADMIN_PHONE) {
+                const uniqueDeviceToken = "DH-OWNER-9779564142-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem(OWNER_DEVICE_TOKEN_KEY, uniqueDeviceToken);
+                document.getElementById("owner-pin-input").value = "";
+                syncOwnerUI();
+                renderProducts(currentFilter);
+                renderOwnerStudio();
+                showToast("Device authorized! Owner photo & lower price controls unlocked.");
+            } else {
+                showToast("Invalid PIN. Access restricted to DE-HOOD Owner.");
+            }
+        }
+
+        function lockOwnerDevice() {
+            localStorage.removeItem(OWNER_DEVICE_TOKEN_KEY);
+            syncOwnerUI();
+            renderProducts(currentFilter);
+            renderOwnerStudio();
+            showToast("Owner Device Locked.");
+        }
+
+        function triggerQuickPhotoUpload(productId) {
+            if (!isOwnerDevice()) return;
+            pendingPhotoProductId = productId;
+            document.getElementById("quick-photo-file-input").click();
+        }
+
+        function handleQuickPhotoSelected(event) {
+            if (!isOwnerDevice() || !pendingPhotoProductId) return;
+            const file = event.target.files[0];
+            if (!file) return;
+
+            compressImageFile(file, (dataUrl) => {
+                const idx = PRODUCTS.findIndex(p => p.id === pendingPhotoProductId);
+                if (idx > -1) {
+                    PRODUCTS[idx].customImage = dataUrl;
+                    saveProductsToDevice();
+                    syncOwnerUI();
+                    renderProducts(currentFilter);
+                    renderOwnerStudio();
+                    showToast(`Updated photo for ${PRODUCTS[idx].name}`);
+                }
+                pendingPhotoProductId = null;
+                event.target.value = "";
+            });
+        }
+
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxDim = 650;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL("image/jpeg", 0.82));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handleAddNewProduct(event) {
+            event.preventDefault();
+            if (!isOwnerDevice()) return;
+
+            const name = document.getElementById("new-prod-name").value.trim();
+            const category = document.getElementById("new-prod-category").value;
+            const fabric = document.getElementById("new-prod-fabric").value.trim();
+            const publicPrice = parseInt(document.getElementById("new-prod-public-price").value, 10);
+            const ownerPrice = parseInt(document.getElementById("new-prod-owner-price").value, 10);
+            const photoInput = document.getElementById("new-prod-photo");
+
+            const finalizeAdd = (imageDataUrl) => {
+                const newItem = {
+                    id: "dh-custom-" + Date.now(),
+                    name: name,
+                    category: category,
+                    price: publicPrice,
+                    ownerPrice: ownerPrice,
+                    badge: "NEW DROP",
+                    fabric: fabric,
+                    sizes: category === "bottoms" ? ["30", "32", "34", "36"] : ["S", "M", "L", "XL"],
+                    svgType: category === "tees" ? "tee" : category === "bottoms" ? "cargo" : category === "outerwear" ? "jacket" : "hoodie",
+                    customImage: imageDataUrl || null
+                };
+
+                PRODUCTS.unshift(newItem);
+                syncSelectedSizes();
+                saveProductsToDevice();
+                syncOwnerUI();
+                renderProducts(currentFilter);
+                renderOwnerStudio();
+                event.target.reset();
+                showToast(`${name} added to DE-HOOD catalog!`);
+            };
+
+            if (photoInput.files && photoInput.files[0]) {
+                compressImageFile(photoInput.files[0], finalizeAdd);
+            } else {
+                finalizeAdd(null);
+            }
+        }
+
+        function updateProductPrices(productId) {
+            if (!isOwnerDevice()) return;
+            const pubInput = document.getElementById(`edit-pub-price-${productId}`);
+            const ownInput = document.getElementById(`edit-own-price-${productId}`);
+            const idx = PRODUCTS.findIndex(p => p.id === productId);
+            if (idx === -1) return;
+
+            const newPub = parseInt(pubInput.value, 10);
+            const newOwn = parseInt(ownInput.value, 10);
+            if (newPub > 0) PRODUCTS[idx].price = newPub;
+            if (newOwn > 0) PRODUCTS[idx].ownerPrice = newOwn;
+
+            saveProductsToDevice();
+            syncOwnerUI();
+            renderProducts(currentFilter);
+            showToast(`Prices updated for ${PRODUCTS[idx].name}`);
+        }
+
+        function removeCustomPhoto(productId) {
+            if (!isOwnerDevice()) return;
+            const idx = PRODUCTS.findIndex(p => p.id === productId);
+            if (idx > -1) {
+                PRODUCTS[idx].customImage = null;
+                saveProductsToDevice();
+                syncOwnerUI();
+                renderProducts(currentFilter);
+                renderOwnerStudio();
+                showToast("Custom photo removed.");
+            }
+        }
+
+        function renderOwnerStudio() {
+            const owner = isOwnerDevice();
+            const lockScreen = document.getElementById("owner-lock-screen");
+            const studioPanel = document.getElementById("owner-studio-panel");
+
+            if (!owner) {
+                lockScreen.classList.remove("hidden");
+                studioPanel.classList.add("hidden");
+                return;
+            }
+
+            lockScreen.classList.add("hidden");
+            studioPanel.classList.remove("hidden");
+
+            const listEl = document.getElementById("owner-products-editor-list");
+            listEl.innerHTML = PRODUCTS.map(prod => `
+                <div class="bg-dehood-black border border-dehood-border rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-14 h-14 rounded-xl bg-dehood-charcoal border border-dehood-border flex items-center justify-center overflow-hidden shrink-0">
+                            ${prod.customImage
+                                ? `<img src="${prod.customImage}" alt="${prod.name}" class="w-full h-full object-cover">`
+                                : `<i class="fa-solid fa-shirt text-dehood-gray text-lg"></i>`}
+                        </div>
+                        <div class="min-w-0">
+                            <h5 class="font-display font-bold text-sm text-white truncate">${prod.name}</h5>
+                            <p class="text-[11px] text-dehood-gray truncate">${prod.fabric}</p>
+                            <div class="flex items-center gap-2 mt-1.5">
+                                <button onclick="triggerQuickPhotoUpload('${prod.id}')" class="px-2.5 py-1 rounded-lg bg-dehood-elevated hover:bg-dehood-border text-white text-[11px] font-semibold transition">
+                                    <i class="fa-solid fa-upload mr-1"></i>${prod.customImage ? "Change Photo" : "Upload Photo"}
+                                </button>
+                                ${prod.customImage ? `<button onclick="removeCustomPhoto('${prod.id}')" class="text-[11px] text-red-400 hover:underline">Reset</button>` : ""}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-end gap-2 shrink-0">
+                        <div>
+                            <label class="block text-[10px] uppercase text-dehood-gray mb-0.5">Public ₹</label>
+                            <input type="number" id="edit-pub-price-${prod.id}" value="${prod.price}" class="w-24 px-2.5 py-1.5 rounded-lg bg-dehood-charcoal border border-dehood-border text-white text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase text-emerald-400 mb-0.5">Your Device ₹</label>
+                            <input type="number" id="edit-own-price-${prod.id}" value="${prod.ownerPrice || prod.price}" class="w-24 px-2.5 py-1.5 rounded-lg bg-dehood-charcoal border border-emerald-500/40 text-emerald-300 text-xs">
+                        </div>
+                        <button onclick="updateProductPrices('${prod.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-dehood-black font-bold text-xs transition">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Export a standalone HTML file with all your uploaded photos & prices baked in
+        function exportUpdatedHTML() {
+            if (!isOwnerDevice()) return;
+            const currentDocHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const updatedProductsJSON = JSON.stringify(PRODUCTS, null, 12);
+            const bakedHTML = currentDocHTML.replace(
+                /const DEFAULT_PRODUCTS = \[[\s\S]*?\];/,
+                `const DEFAULT_PRODUCTS = ${updatedProductsJSON};`
+            );
+
+            const blob = new Blob([bakedHTML], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "DE-HOOD-Updated-Store.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Downloaded updated DE-HOOD HTML file!");
+        }
+
+        // =========================================================================
+        // CUSTOMER SIGN-UP & ORDER SUBMISSION -> ADMIN (9779564142 & GMAIL)
+        // =========================================================================
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("cust-name").value.trim();
+            const phone = document.getElementById("cust-phone").value.trim();
+            const email = document.getElementById("cust-email").value.trim();
+            const city = document.getElementById("cust-city").value.trim();
+            const address = document.getElementById("cust-address").value.trim();
+            const note = document.getElementById("cust-product-note").value.trim();
+            const paymentMode = document.querySelector('input[name="payment-mode"]:checked').value;
+
+            const orderId = "DH-" + Math.floor(100000 + Math.random() * 900000);
+            const timestamp = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const itemsListText = cart.length > 0
+                ? cart.map((item, i) => `${i + 1}. ${item.name} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`).join("\n")
+                : `Member Sign-Up / Direct Inquiry${note ? ` (${note})` : ""}`;
+
+            // Structured message formatted for Admin (+91 9779564142 & gillakshdeep7@gmail.com)
+            latestDispatchText =
+`NEW DE-HOOD ORDER & SIGN-UP
+Order Ref: ${orderId}
+Date: ${timestamp}
+----------------------------
+CUSTOMER DETAILS:
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+City/PIN: ${city}
+Shipping Address: ${address}
+----------------------------
+ORDER ITEMS:
+${itemsListText}
+${note && cart.length > 0 ? `Customer Note: ${note}\n` : ""}Payment Mode: ${paymentMode}
+Total Amount: ₹${totalAmount.toLocaleString("en-IN")}
+----------------------------
+Admin Dispatch: +91 ${ADMIN_PHONE} | ${ADMIN_EMAIL}`;
+
+            // Save record to Admin Logs
+            adminOrders.unshift({
+                orderId,
+                timestamp,
+                name,
+                phone,
+                email,
+                city,
+                address,
+                itemsText: itemsListText,
+                totalAmount,
+                paymentMode
+            });
+            localStorage.setItem("dehood_admin_orders", JSON.stringify(adminOrders));
+
+            // Configure WhatsApp (9779564142) & Mailto (gillakshdeep7@gmail.com) links
+            const encodedText = encodeURIComponent(latestDispatchText);
+            const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodedText}`;
+            const mailSubject = encodeURIComponent(`DE-HOOD Order ${orderId} - ${name} (${city})`);
+            const mailUrl = `mailto:${ADMIN_EMAIL}?subject=${mailSubject}&body=${encodedText}`;
+
+            document.getElementById("modal-order-summary").textContent = latestDispatchText;
+            document.getElementById("modal-whatsapp-link").href = waUrl;
+            document.getElementById("modal-email-link").href = mailUrl;
+
+            // Show confirmation & dispatch modal
+            const modal = document.getElementById("order-success-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            // Clear cart after order generation
+            cart = [];
+            saveAndRenderCart();
+            event.target.reset();
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById("order-success-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function copyOrderSummary() {
+            const tempArea = document.createElement("textarea");
+            tempArea.value = latestDispatchText;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+
+            const btnText = document.getElementById("copy-btn-text");
+            btnText.textContent = "Copied!";
+            setTimeout(() => { btnText.textContent = "Copy Details"; }, 2000);
+        }
+
+        // Admin Logs & Studio Modal Controls
+        function switchAdminTab(tab) {
+            const ordersTab = document.getElementById("admin-tab-orders");
+            const studioTab = document.getElementById("admin-tab-studio");
+            const ordersBtn = document.getElementById("tab-btn-orders");
+            const studioBtn = document.getElementById("tab-btn-studio");
+
+            if (tab === "studio") {
+                ordersTab.classList.add("hidden");
+                studioTab.classList.remove("hidden");
+                studioBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-dehood-lightgray text-dehood-black transition";
+                ordersBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-dehood-black text-dehood-gray border border-dehood-border hover:text-white transition";
+                renderOwnerStudio();
+            } else {
+                studioTab.classList.add("hidden");
+                ordersTab.classList.remove("hidden");
+                ordersBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-dehood-lightgray text-dehood-black transition";
+                studioBtn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-dehood-black text-dehood-gray border border-dehood-border hover:text-white transition";
+            }
+        }
+
+        function openAdminModal(defaultTab = "orders") {
+            const list = document.getElementById("admin-orders-list");
+            if (adminOrders.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10 bg-dehood-black rounded-2xl border border-dehood-border">
+                        <p class="text-sm text-dehood-gray">No customer sign-ups or orders recorded yet.</p>
+                        <p class="text-xs text-dehood-gray/70 mt-1">All submissions automatically route to +91 9779564142 & gillakshdeep7@gmail.com.</p>
+                    </div>`;
+            } else {
+                list.innerHTML = adminOrders.map(ord => `
+                    <div class="bg-dehood-black border border-dehood-border rounded-2xl p-4 space-y-2 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-dehood-border pb-2">
+                            <span class="font-display font-bold text-sm text-white">${ord.orderId} • ${ord.name}</span>
+                            <span class="text-dehood-gray">${ord.timestamp}</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-dehood-gray">
+                            <p><strong class="text-dehood-lightgray">Phone:</strong> ${ord.phone}</p>
+                            <p><strong class="text-dehood-lightgray">Email:</strong> ${ord.email}</p>
+                            <p class="sm:col-span-2"><strong class="text-dehood-lightgray">Shipping Address:</strong> ${ord.address} (${ord.city})</p>
+                        </div>
+                        <div class="bg-dehood-charcoal p-2.5 rounded-xl border border-dehood-border/60 text-dehood-lightgray whitespace-pre-line font-mono text-[11px]">${ord.itemsText}</div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-dehood-gray">${ord.paymentMode}</span>
+                            <span class="font-bold text-white text-sm">Total: ₹${ord.totalAmount.toLocaleString("en-IN")}</span>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            switchAdminTab(defaultTab);
+            const modal = document.getElementById("admin-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function clearAdminLogs() {
+            adminOrders = [];
+            localStorage.removeItem("dehood_admin_orders");
+            openAdminModal("orders");
+            showToast("Admin logs cleared");
+        }
+
+        // Toast Feedback Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = message;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 2600);
+        }
+
+        // Initialize Page
+        window.addEventListener("DOMContentLoaded", () => {
+            syncOwnerUI();
+            renderProducts("all");
+            saveAndRenderCart();
+        });
+    </script>
+</body>
+</html>
